@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Мои заметки</title>
+  <style>
+    /* Это наш CSS (дизайн) */
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #f0f2f5;
+      padding: 50px;
+    }
+
+    h1 { color: #333; }
+
+    input {
+      padding: 10px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 322px; /* Помните про ширину? */
+    }
+
+    button:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+
+  <h1>Мои заметки</h1>
+  <input type="text" id="noteInput" placeholder="Введите текст заметки...">
+  <button onclick="saveNote()">Сохранить</button>
+
+  <script>
+    // Это наш JavaScript (логика)
+    function saveNote() {
+      const input = document.getElementById('noteInput');
+      if (input.value !== "") {
+        alert("Заметка сохранена: " + input.value);
+        input.value = ""; // Очищаем поле после сохранения
+      } else {
+        alert("Сначала введите текст!");
+      }
+    }
+  </script>
+
+</body>
+</html>
